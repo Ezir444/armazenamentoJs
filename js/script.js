@@ -64,9 +64,14 @@ botaoLimparApelido.addEventListener('click',function(event) {
 });
 
 const botaoTema = document.querySelector('#btn-tema');
+const temaSalvo = localStorage.getItem('temaPreferido');
 
 botaoTema.addEventListener('click',function(event) {
-  localStorage('temaPreferido',)
+  document.body.classList.contains()
+  const temaClaro = document.body.classList.contains('tema-claro')
+  
+  localStorage.setItem('temaPreferido', temaClaro ? 'claro' : 'escuro');
+  
 })
 
 
