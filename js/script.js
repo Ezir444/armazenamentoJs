@@ -65,15 +65,19 @@ botaoLimparApelido.addEventListener('click',function(event) {
 
 const botaoTema = document.querySelector('#btn-tema');
 const temaSalvo = localStorage.getItem('temaPreferido');
+document.body.classList.toggle(temaSalvo);
 
-botaoTema.addEventListener('click',function(event) {
-  document.body.classList.contains()
-  const temaClaro = document.body.classList.contains('tema-claro')
+botaoTema.addEventListener('click', function() {
   
-  localStorage.setItem('temaPreferido', temaClaro ? 'claro' : 'escuro');
+  const temaClaro = document.body.classList.contains('tema-claro');
+  document.body.classList.remove('tema-claro','tema-escuro');
+  const novoTema = !temaClaro ? 'tema-claro' : 'tema-escuro';
+
+  document.body.classList.toggle(novoTema);
+  localStorage.setItem('temaPreferido',novoTema);
+
   
 })
-
 
 
 
@@ -95,6 +99,10 @@ botaoTema.addEventListener('click',function(event) {
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+const formularioAnotacao = document.querySelector('#form-anotacao');
+const inputAnotacao = document.querySelector('#input-anotacao');
+const listaAnotacao = document.querySelector('#lista-anotacoes');
+const totalAnotacoes = document.querySelector('#total-anotacoes');
 
 
 
