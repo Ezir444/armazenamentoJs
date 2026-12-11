@@ -104,9 +104,34 @@ const inputAnotacao = document.querySelector('#input-anotacao');
 const listaAnotacao = document.querySelector('#lista-anotacoes');
 const totalAnotacoes = document.querySelector('#total-anotacoes');
 
+let notasConvertidas = JSON.parse(localStorage.getItem('minhasNotas'));
+
+  if (notasConvertidas === null) {
+    notasConvertidas = [];
+  }
+    
 
 
+function renderizarNotas() {
+  listaAnotacao.textContent = notasConvertidas;
+  totalAnotacoes.textContent = notasConvertidas.length;
+}
 
+renderizarNotas()
+formularioAnotacao.addEventListener('submit', function(event) {
+  event.preventDefault();
+  const texto = inputAnotacao.value.trim();
+  
+  if (texto.length > 0) {
+    notasConvertidas.push(texto)
+    const textoEmString = JSON.stringify(notasConvertidas);
+    localStorage.setItem('minhasNotas',textoEmString);
+    renderizarNotas()
+    formularioAnotacao.reset()
+    
+  }
+
+})
 
 /* ==========================================================================
    BLOCO 4: LIMPEZA COMPLETA DA LISTA NO STORAGE
@@ -118,5 +143,10 @@ const totalAnotacoes = document.querySelector('#total-anotacoes');
    ========================================================================== */
 
 // Escreva o código do Bloco 4 abaixo:
+const botaoLimparNotas = document.querySelector('#btn-limpar-notas');
 
-
+botaoLimparNotas.addEventListener('click',function(event) {
+  notasConvertidas = [];
+  localStorage.removeItem('minhasNotas');
+  renderizarNotas();
+})
